@@ -63,7 +63,7 @@ class Images:
         w0, h0 = self.dims(f)
         widths = sorted({min(w, w0) for w in widths})
         stem = re.sub(r'[^A-Za-z0-9_-]+', '-', f.stem)[:60]
-        tag = hashlib.sha1(str(f.relative_to(self.source)).encode()).hexdigest()[:8]
+        tag = hashlib.sha1(f.relative_to(self.source).as_posix().encode()).hexdigest()[:8]
         urls = []
         for w in widths:
             name = f'{stem}-{tag}-{w}.webp'

@@ -255,7 +255,7 @@ def catalogue():
 
     products = {}
     for f in sorted(SOURCE.glob('product/**/index.html')):
-        path = '/' + str(f.parent.relative_to(SOURCE)) + '/'
+        path = '/' + f.parent.relative_to(SOURCE).as_posix() + '/'
         products[path] = product(path)
 
     # Listing pages reveal products whose detail pages were never captured,
@@ -263,7 +263,7 @@ def catalogue():
     tag_members = {}
     for f in sorted(list(SOURCE.glob('products/**/index.html')) + list(SOURCE.glob('product-tag/**/index.html'))):
         s = soup(f)
-        rel = '/' + str(f.parent.relative_to(SOURCE)) + '/'
+        rel = '/' + f.parent.relative_to(SOURCE).as_posix() + '/'
         for item in listing_items(s):
             p = products.get(item['url'])
             if p is None:
@@ -309,7 +309,7 @@ def catalogue():
     # The original menu links Preparation Table under Under Counter as well.
     aliases = {}
     for f in SOURCE.glob('products/**/index.html'):
-        path = '/' + str(f.parent.relative_to(SOURCE)) + '/'
+        path = '/' + f.parent.relative_to(SOURCE).as_posix() + '/'
         slug = path.rstrip('/').split('/')[-1]
         if path not in flat and path != '/products/' and slug in by_slug:
             aliases[path] = by_slug[slug]['path']

@@ -27,7 +27,8 @@
   - Western's corporate pages and blog are no longer published (`REMOVED_PATHS` in `build.py`; any link to them goes to `/about-us/`).
   - Product and category text still names Western as the *product brand*, which is correct.
 - **Industries page:** still Western's captured content, reworded via `mk_content.REWRITES`. Check new sentences there if the capture changes.
-- **Analytics, email and sitemap:** not set up; see `docs/deployment.md`.
+- **Analytics and email:** not set up; see `docs/deployment.md`.
+- **Local SEO:** `/cooler-dealers-trichy/` targets "cooler dealers in Trichy"; its text is `mk_content.trichy_page`, schema is `mk_content.business`/`organization`. A Madurai page could follow the same pattern.
 - **Western listing-only products:** 52 products and the brochure PDFs link to westernequipments.com.
 
 ## Gotchas (learned the hard way)
@@ -40,6 +41,8 @@
 - **Large repo.** `source/` and `dist/` hold hundreds of MB of images. Avoid tools that rewrite the whole history. Once, a corrupted object in the local git pack broke checkouts; it was repaired by restoring the blob from GitHub, unpacking the rest and repacking. If git reports `packed object … is corrupt`, recover the object from the remote rather than recloning blindly.
 - **`html.escape` captured text** before it reaches a template field that is rendered with `|safe` (spec labels and values, notes).
 - **Merging to `main` needs a review.** Claude Code's auto mode blocks merging a PR nobody has reviewed. The owner reviews it, then merges with `gh pr merge <n> --merge`.
+
+- **Building on Windows:** set `PYTHONUTF8=1` (some files are read without an encoding). Paths that feed URLs or image names must use `.as_posix()`; backslashes once renamed every image and dropped a category page.
 
 ## The owner's preferences (from working with them)
 

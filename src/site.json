@@ -1,6 +1,8 @@
 {
   "name": "MK Engineering",
   "legal_name": "MK Engineering",
+  "url": "https://www.mkengg.in",
+  "alternate_names": ["MK Engg", "MK Engineering Trichy", "MK Engineering Madurai"],
   "tagline": "Commercial refrigeration supply, installation and service across Tamil Nadu, from our offices in Trichy and Madurai",
   "logo": "/wp-content/uploads/mk/mk-engineering-logo.png",
   "favicon": "/wp-content/uploads/mk/mk-engineering-icon.png",
@@ -23,11 +25,20 @@
   "locations": [
     {
       "name": "Madurai",
+      "street": "No.12, Shop:2, 70 Feet Main Road, New Ellis Nagar",
+      "city": "Madurai",
+      "postcode": "625016",
+      "email": "mkengineering.mdu@gmail.com",
       "address": "No.12, Shop:2, 70 Feet Main Road, New Ellis Nagar, Madurai - 625 016",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=No.12%2C+Shop+2%2C+70+Feet+Main+Road%2C+New+Ellis+Nagar%2C+Madurai+625016"
     },
     {
       "name": "Trichy",
+      "street": "68/1A Viswas Nagar 1st Street, Tharanallur, Old Palpannai",
+      "city": "Tiruchirappalli",
+      "postcode": "620008",
+      "email": "mkengineering.try@gmail.com",
+      "page": {"label": "Cooler dealers in Trichy", "path": "/cooler-dealers-trichy/"},
       "address": "68/1A Viswas Nagar 1st Street, Tharanallur, Old Palpannai, Trichy - 620 008",
       "maps_url": "https://www.google.com/maps/search/?api=1&query=68%2F1A+Viswas+Nagar+1st+Street%2C+Tharanallur%2C+Old+Palpannai%2C+Trichy+620008"
     }

@@ -292,6 +292,9 @@ class Site:
             f = DIST / 'index.html'
         f.parent.mkdir(parents=True, exist_ok=True)
         html_text = re.sub(r'\n\s*\n+', '\n', html_text)
+        if path != '/404.html':  # canonical URL so Google indexes www.mkengg.in, not vercel.app or mkengg.in
+            url = self.config['url'] + path
+            html_text = html_text.replace('</title>', f'</title>\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">', 1)
         f.write_text(html_text, encoding='utf-8')
         self.pages[path] = f
 
@@ -389,7 +392,8 @@ class Site:
         self.write('/', env.get_template('home.html').render(
             home=self.home, posts=self.posts,
             mk=MK.HOME, all_products=len(products) + sum(len(b['products']) for b in self.brands),
-            meta_title=MK.HOME['meta_title'], meta_description=MK.HOME['meta_description'], **common))
+            meta_title=MK.HOME['meta_title'], meta_description=MK.HOME['meta_description'],
+            schema=MK.organization(self.config), **common))
 
         # Catalogue: all products
         top = self.cat['tree']
@@ -469,7 +473,30 @@ class Site:
                 timeline=[], section='company', show_cta=True, meta_title=f"{pg['title']} | {self.config['name']}",
                 meta_description=pg['lead']))
 
+        # Local landing page: "cooler dealers in Trichy"
+        def first_thumb(items, path):
+            return next((p['thumb'] for p in items if path in p['cats'] and p.get('thumb')), None)
+        sym = next(b for b in self.brands if b['mod'] is symphony)
+        ranges = [{'name': f"Symphony {c['name'].lower()}", 'text': c['blurb'] + '.', 'href': c['path'],
+                   'img': first_thumb(sym['products'].values(), c['path'])}
+                  for c in sym['categories'].values() if 'fan' not in c['slug']]
+        for path, text in (('/products/visi-cooler/', 'Glass-door bottle and beverage coolers for shops, bakeries and cafés.'),
+                           ('/products/water-cooler/', 'Storage water coolers for offices, schools, factories and public places.'),
+                           ('/products/deep-freezer/', 'Hard top and glass top deep freezers for ice cream, dairy and frozen food.')):
+            if path in cats:
+                ranges.append({'name': f"Western {cats[path]['name'].lower()}", 'text': text, 'href': path,
+                               'img': first_thumb(products.values(), path)})
+        ranges.append({'name': 'Elanpro refrigeration', 'text': 'Commercial and pharma refrigeration: chillers, freezers and laboratory refrigerators.',
+                       'href': '/elanpro/', 'img': next(b for b in brand_menu if b['href'] == '/elanpro/')['logo']})
+        pg = MK.trichy_page(self.config, ranges)
+        trichy = next(l for l in self.config['locations'] if l['name'] == 'Trichy')
+        self.write(trichy['page']['path'], env.get_template('content.html').render(
+            title=pg['title'], trail=[{'name': pg['title']}], lead=pg['lead'], eyebrow='', sections=pg['sections'],
+            timeline=[], section='company', show_cta=True, meta_title=pg['meta_title'], meta_description=pg['meta_description'],
+            schema={'@context': 'https://schema.org', **MK.business(self.config, trichy)}))
+
         self.write('/contact-us/', env.get_template('contact.html').render(
+            schema={'@context': 'https://schema.org', '@graph': [MK.business(self.config, l) for l in self.config['locations']]},
             contact=self.contact, section='contact', meta_title=f"Contact us | {self.config['name']}",
             meta_description=f"Contact {self.config['name']} in Madurai and Trichy for sales, installation and service: "
                              f"{self.config['phones'][0]['display']}."))
@@ -497,7 +524,7 @@ class Site:
         for path, (title, _) in PAGE_TITLES.items():
             index.append({'t': title, 'u': path, 'k': 'Page'})
         index += [{'t': 'About us', 'u': '/about-us/', 'k': 'Page'}, {'t': 'Installation & service', 'u': '/service/', 'k': 'Page'},
-                  {'t': 'Contact us', 'u': '/contact-us/', 'k': 'Page'}]
+                  {'t': 'Contact us', 'u': '/contact-us/', 'k': 'Page'}, {'t': 'Cooler dealers in Trichy', 'u': '/cooler-dealers-trichy/', 'k': 'Page'}]
         for post in self.posts:
             th = self.img(post['img'], [160])
             index.append({'t': post['title'], 'u': post['url'], 'k': 'Article', 'c': post['category'], 'i': th['src'] if th else ''})
@@ -514,6 +541,12 @@ class Site:
                 compare[u] = {'name': f"{p['brand']} {p['name']}", 'url': u, 'cat': p.get('sub') or p['primary_cat_name'],
                               'img': th['src'] if th else '', 'specs': [[s['label'], s['value']] for s in p['specs']]}
         (DIST / 'products.json').write_text(json.dumps(compare, ensure_ascii=False, separators=(',', ':')))
+
+        # Sitemap and robots.txt for search engines
+        urls = ''.join(f"<url><loc>{self.config['url']}{u}</loc></url>\n" for u in sorted(self.pages) if u != '/404.html')
+        (DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                          f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
+        (DIST / 'robots.txt').write_text(f"User-agent: *\nAllow: /\n\nSitemap: {self.config['url']}/sitemap.xml\n", encoding='utf-8')
 
         # Static assets
         shutil.copytree(SRC / 'assets', DIST / 'assets')

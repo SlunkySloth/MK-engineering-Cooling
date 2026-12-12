@@ -55,4 +55,4 @@ They aren't used, so they can be deleted if the site stays on Vercel. Don't comm
   1. Enable *Analytics* on the Vercel `dist` project.
   2. Add `<script defer src="/_vercel/insights/script.js"></script>` to `base.html`.
 - **Email** such as `sales@mkengg.in`. The plan is Zoho Mail's free plan; add its MX, SPF and DKIM records at Hostinger. The site currently uses two Gmail addresses (`site.json` → `emails`).
-- **Search engines.** Google Search Console, plus a sitemap and `robots.txt`, which the build does not generate yet.
+- **Search engines.** The build writes `sitemap.xml`, `robots.txt`, canonical URLs and schema.org business data (home, contact and `/cooler-dealers-trichy/`). Still to do by the owner: verify `www.mkengg.in` in Google Search Console and submit `https://www.mkengg.in/sitemap.xml`, and claim/complete the Google Business Profile for both offices.

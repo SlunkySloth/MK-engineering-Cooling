@@ -16,9 +16,9 @@ HOME = {
     'lead': 'MK Engineering helps businesses across Tamil Nadu choose, install and look after commercial '
             'refrigeration and cooling equipment from <strong>Western, Symphony and Elanpro</strong>, '
             'with local support from our offices in Madurai and Trichy.',
-    'meta_title': 'MK Engineering | Commercial refrigeration and cooling in Madurai & Trichy',
-    'meta_description': 'MK Engineering supplies, installs and services commercial refrigeration, freezers, '
-                        'air coolers and cold-chain equipment from Western, Symphony and Elanpro across Tamil Nadu.',
+    'meta_title': 'MK Engineering | Cooler & refrigeration dealers in Trichy and Madurai',
+    'meta_description': 'MK Engineering, Trichy and Madurai: dealers for Symphony air coolers, Western visi coolers '
+                        'and deep freezers, and Elanpro commercial refrigeration, with installation and service across Tamil Nadu.',
 }
 
 
@@ -88,6 +88,71 @@ def pages(site, brands):
         ],
     }
     return {'/about-us/': about, '/service/': service}
+
+
+def trichy_page(site, ranges):
+    """Landing page for people searching for cooler dealers in Trichy. `ranges`: name, text, href, img."""
+    office = next(l for l in site['locations'] if l['name'] == 'Trichy')
+    others = [l for l in site['locations'] if l['name'] != 'Trichy']
+    phones = ' or '.join(f'<a href="tel:{ph["tel"]}">{ph["display"]}</a>' for ph in site['phones'])
+    range_cards = [card(r['name'], r['text'], img=r['img'], buttons=[{'text': 'See models', 'href': r['href']}]) for r in ranges]
+    return {
+        'title': 'Cooler dealers in Trichy',
+        'meta_title': f'Cooler dealers in Trichy | Air coolers, visi coolers & freezers | {COMPANY}',
+        'meta_description': f'{COMPANY} is a cooler dealer in Trichy (Tiruchirappalli): Symphony air coolers, Western visi '
+                            f'coolers, water coolers and deep freezers, and Elanpro refrigeration. Visit us at {office["address"]}.',
+        'lead': f'{COMPANY} sells, installs and services air coolers and commercial coolers in Trichy, from our office '
+                'in Tharanallur, Old Palpannai.',
+        'sections': [
+            section('Air coolers and commercial coolers in Trichy', f'{COMPANY} · Trichy', images=[PRODUCTS_IMG], text=[
+                p(f'Looking for a cooler dealer in Trichy? {COMPANY} deals in <strong>Symphony</strong> air coolers, '
+                  '<strong>Western</strong> visi coolers, water coolers and deep freezers, and <strong>Elanpro</strong> '
+                  'commercial and pharma refrigeration.'),
+                p('Homes, shops, offices, restaurants, bakeries, hotels and factories in Trichy and nearby towns can come '
+                  'to us for advice, supply, installation and after-sales service.'),
+                p(f'Call {phones}, or visit our Trichy office.'),
+            ], buttons=[{'text': 'Get directions', 'href': office['maps_url']}, {'text': 'Contact us', 'href': '/contact-us/'}]),
+            section('Coolers we supply in Trichy', 'Our range', cards=range_cards),
+            section('Buying a cooler from us', 'How it works', numbered=True, cards=[
+                card('Tell us what you need', 'Room or shop size, what you need to cool or store, and your budget.'),
+                card('Pick the right model', 'We suggest models that fit and share a clear quote.'),
+                card('Delivery and installation', 'We deliver and install the cooler at your home, shop or site.'),
+                card('Service afterwards', 'Call our Trichy office whenever you need service or support.'),
+            ]),
+            section('Visit our Trichy office', 'Address', cards=[
+                card(f'{COMPANY}, Trichy', office['address'], eyebrow='Office',
+                     buttons=[{'text': 'Get directions', 'href': office['maps_url']}]),
+                *[card(f'{COMPANY}, {l["name"]}', l['address'], eyebrow='Also at',
+                       buttons=[{'text': 'Get directions', 'href': l['maps_url']}]) for l in others],
+            ]),
+        ],
+    }
+
+
+def business(site, loc):
+    """schema.org LocalBusiness for one office."""
+    b = {'@type': ['Store', 'HVACBusiness'], '@id': f"{site['url']}/#{loc['name'].lower()}",
+         'name': f"{COMPANY} {loc['name']}", 'url': site['url'] + (loc['page']['path'] if loc.get('page') else '/'),
+         'image': site['url'] + site['logo'], 'telephone': [ph['tel'] for ph in site['phones']], 'email': loc['email'],
+         'address': {'@type': 'PostalAddress', 'streetAddress': loc['street'], 'addressLocality': loc['city'],
+                     'postalCode': loc['postcode'], 'addressRegion': 'Tamil Nadu', 'addressCountry': 'IN'},
+         'hasMap': loc['maps_url'], 'areaServed': loc['city'],
+         'brand': [{'@type': 'Brand', 'name': n} for n in ('Symphony', 'Western', 'Elanpro')],
+         'parentOrganization': {'@id': f"{site['url']}/#org"}}
+    return b
+
+
+def organization(site):
+    """schema.org Organization + WebSite for the home page (helps Google show the brand name)."""
+    return {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': f"{site['url']}/#org", 'name': COMPANY, 'alternateName': site['alternate_names'],
+         'url': site['url'] + '/', 'logo': site['url'] + site['logo'], 'email': site['email'],
+         'telephone': site['phones'][0]['tel'], 'sameAs': [s['url'] for s in site['social']],
+         'description': site['tagline'] + '.',
+         'department': [business(site, l) for l in site['locations']]},
+        {'@type': 'WebSite', '@id': f"{site['url']}/#website", 'name': COMPANY, 'alternateName': site['alternate_names'][0],
+         'url': site['url'] + '/', 'publisher': {'@id': f"{site['url']}/#org"}},
+    ]}
 
 
 # Captured Western text that speaks as the company -> MK Engineering wording.
