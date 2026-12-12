@@ -22,8 +22,20 @@ HOME = {
 }
 
 
+# Districts we serve: all of Tamil Nadu except Chennai (owner's instruction).
+DISTRICTS = ['Ariyalur', 'Chengalpattu', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kallakurichi',
+             'Kancheepuram', 'Kanniyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam',
+             'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivaganga',
+             'Tenkasi', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli', 'Tirupathur', 'Tiruppur',
+             'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore', 'Viluppuram', 'Virudhunagar']
+
+
 def p(html):
     return {'type': 'p', 'html': html}
+
+
+def tags(items):
+    return {'type': 'tags', 'items': list(items)}
 
 
 def card(title, text, eyebrow='', img=None, buttons=()):
@@ -49,21 +61,43 @@ def pages(site, brands):
     clients = ', '.join(c['name'] for c in site.get('clients', []))
     about = {
         'title': 'About us',
-        'lead': f'{COMPANY} supplies, installs and services commercial refrigeration and cooling equipment '
-                'for businesses across Tamil Nadu, from our offices in Madurai and Trichy.',
+        'lead': f'Founded in Madurai in 2023, {COMPANY} supplies every kind of cooling solution, from a single cooler '
+                'to complete project-based installations, for customers across Tamil Nadu.',
         'sections': [
-            section('Cooling equipment, and the people behind it', 'Who we are', images=[PRODUCTS_IMG], text=[
-                p('Shops, restaurants, hotels, bakeries, dairies, hospitals and factories all depend on equipment that '
-                  'keeps things cold. We help them pick the right model for their space and daily use, deliver and '
-                  'install it, and keep it running afterwards.'),
-                p('We deal in trusted brands, so you can compare options in one place and get honest advice on what '
-                  'fits your requirement and budget.'),
+            section('Cooling solutions, built around your requirement', 'Who we are', images=[PRODUCTS_IMG], text=[
+                p(f'{COMPANY} began in Madurai in 2023 with a simple aim: to make dependable cooling easy to buy, install '
+                  'and maintain. Today we supply all kinds of cooling solutions, from air coolers and water coolers to '
+                  'visi coolers, deep freezers and commercial and pharma refrigeration.'),
+                p('Alongside individual products, we take on <strong>project-based cooling</strong> for shops, '
+                  'showrooms, restaurants, hotels, offices, factories, warehouses and institutions. We study the site '
+                  'and how it will be used, then plan and deliver a solution that fits.'),
+                p('Every project gets a <strong>cost-effective</strong> proposal: equipment sized correctly for the job, '
+                  'so you get the cooling you need without paying for capacity you don’t.'),
+                p('In August 2025 we opened our second branch in Trichy, bringing faster supply, installation and service '
+                  'to central Tamil Nadu.'),
             ], buttons=[{'text': 'Browse products', 'href': '/products/'}, {'text': 'Contact us', 'href': '/contact-us/'}]),
+            section('Our journey', 'Milestones', cards=[
+                card('Started in Madurai', f'{COMPANY} opens in Madurai, supplying cooling solutions to local businesses '
+                     'and homes.', eyebrow='2023'),
+                card('Second branch in Trichy', 'Our Trichy branch opens, extending supply and service across central '
+                     'Tamil Nadu.', eyebrow='August 2025'),
+                card('Serving Tamil Nadu', 'Supply, projects, installation and service across every district of Tamil Nadu '
+                     'except Chennai.', eyebrow='Today'),
+            ]),
             section('What we do', 'Our services', numbered=True, cards=[
-                card('Advice', 'Tell us what you need to store, display or serve. We suggest the models that fit.'),
-                card('Supply', 'Equipment from Western, Symphony, Elanpro and the other brands we deal with.'),
-                card('Installation', 'Delivery and installation at your site, so the equipment works as it should from day one.'),
-                card('Service', 'Support and service after installation. Call either office when you need us.'),
+                card('Cooling solutions of every kind', 'Air coolers, water coolers, visi coolers, freezers and commercial '
+                     'refrigeration from Western, Symphony, Elanpro and the other brands we deal with.'),
+                card('Project-based cooling', 'Planning and supply for complete sites, from a single shop to large commercial '
+                     'and industrial spaces.'),
+                card('Cost-effective proposals', 'Honest advice and correctly sized equipment, so every project fits its '
+                     'budget as well as its requirement.'),
+                card('Installation and service', 'Delivery, installation and after-sales support from our Madurai and Trichy teams.'),
+            ]),
+            section('Areas we serve', 'Service coverage', anchor='service-areas', text=[
+                p(f'{COMPANY} serves customers in <strong>all districts of Tamil Nadu except Chennai</strong>, '
+                  'supported by our offices in their particular districts.'),
+                tags(DISTRICTS),
+                p('Not sure if we cover your location? <a href="/contact-us/">Get in touch</a> and we will confirm.'),
             ]),
             section('Brands we deal with', 'Our catalogue', cards=brand_cards),
             *([section('Businesses we work with', 'Our clients', text=[p(f'Our clients include {clients}.')])] if clients else []),

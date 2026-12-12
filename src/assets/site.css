@@ -327,6 +327,9 @@ p { margin: 0 0 1em; }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-current="page"], .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip small { color: inherit; opacity: .6; font-weight: 600; }
+.chips--static { list-style: none; padding: 0; margin: 0 0 1.2em; }
+.chips--static .chip { cursor: default; }
+.chips--static .chip:hover { border-color: var(--line); }
 
 /* Catalogue */
 .catalog { display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: start; }

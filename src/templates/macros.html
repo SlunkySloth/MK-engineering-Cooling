@@ -44,6 +44,7 @@
 {% for b in blocks %}
   {% if b.type == 'p' %}<p>{{ b.html|links|safe }}</p>
   {% elif b.type == 'list' %}<ul class="checklist">{% for li in b['items'] %}<li><span>{{ li|links|safe }}</span></li>{% endfor %}</ul>
+  {% elif b.type == 'tags' %}<ul class="chips chips--static">{% for t in b['items'] %}<li class="chip">{{ t }}</li>{% endfor %}</ul>
   {% elif b.type == 'h' %}<h3>{{ b.text }}</h3>
   {% endif %}
 {% endfor %}
