@@ -15,15 +15,17 @@
 
 ## Symphony
 
-- **Fetch:** `fetch-symphony.py` reads the public Shopify feed at `shop.symphonylimited.com/products.json` and saves:
-  - `source/symphony/products.json`, the raw records (water heaters skipped)
-  - up to 8 photos per product as WebP (1400px) in `source/symphony/img/`
-- **Module:** `src/symphony.py`. Constants: `NAME`, `ROOT_PATH='/symphony/'`, `MENU_TEXT`, `TITLE`, `META`.
-- **Ranges:** decided by `category_of()` from `product_type` and the title:
-  - Desert Coolers, Tower Coolers, Personal Coolers, Commercial & Industrial, Tower Fans
-  - "commercial" or "industrial" in the title wins over the product type
-- **Specs:** tank capacity, room size, air throw, power, colour and model code, found with regexes over the title, description and tags. Features are the description's `<li>` items; comparison tables are skipped.
-- **Prices:** captured (`variants[].price`, `compare_at_price`) but **not published**. Do not add them back unless the owner asks.
+The Symphony section shows Symphony's commercial and industrial range from **symphonyventicool.com**. It replaced the earlier capture of home air coolers and tower fans from `shop.symphonylimited.com` (December 2026, at the owner's request).
+
+- **Fetch:** `fetch-symphony.py` reads the WordPress product list (`/wp-json/wp/v2/product` and `/product_cat`), then each product page, and saves:
+  - `source/symphony/products.json`: name, category, tagline, description, headline stats (`.top-feature-box`), features (`.feature-box .fdesc`), spec rows (`.tech-table table`), footnote, image URLs
+  - every gallery photo as WebP (1400px) in `source/symphony/img/`, replacing the old photos. Gallery images are lazy-loaded, so the real address is in `data-src`.
+  - The site's firewall rejects a bare `Mozilla/5.0` user agent; the script sends a full browser one.
+- **Module:** `src/symphony.py`. Constants: `NAME`, `ROOT_PATH='/symphony/'`, `MENU_TEXT`, `TITLE`, `META`, `CATEGORIES`.
+- **Ranges:** Symphony's own two categories: Commercial Portable Coolers (`/symphony/commercial-coolers/`) and Industrial Ducting Coolers (`/symphony/industrial-coolers/`).
+- **Specs:** taken as-is from the spec tables. Products with two variant tables (SPS75 / SPU75) get one merged table with "a / b" values. "Minimum order quantity" is dropped. The headline stats become the card and highlight figures.
+- **Description:** shown under the product name (`p.description` in `product.html`; other brands don't set it).
+- **Old URLs:** `vercel.json` redirects the retired range pages (desert, tower, personal coolers, tower fans) to `/symphony/`. Old product pages now return the 404 page.
 
 ## Elanpro
 
@@ -57,4 +59,4 @@
 
 `search-index.json` entries look like `{t: title, u: url, k: kind, c: context, i: thumb, s: spec text}`. Their kinds are Product, Category, Page and Article.
 
-Dealer-brand products are prefixed with the brand name, e.g. "Symphony Diet 3D 55i+". `products.json` (compare) holds every product that has a detail page.
+Dealer-brand products are prefixed with the brand name, e.g. "Symphony Venti Cool 20U". `products.json` (compare) holds every product that has a detail page.

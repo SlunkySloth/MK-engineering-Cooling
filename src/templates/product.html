@@ -26,6 +26,7 @@
       <div class="pdp__info">
         <a class="pill" href="{{ p.primary_cat }}">{% if p.brand %}{{ p.brand }} · {% endif %}{{ p.primary_cat_name }}</a>
         <h1>{{ p.name }}</h1>
+        {% if p.description %}<p class="lead" style="margin-top:12px">{{ p.description }}</p>{% endif %}
         {% if p.highlights %}
         <div class="highlights">
           {% for s in p.highlights %}<div class="highlight"><span>{{ s.label|safe }}</span><strong>{{ s.value|safe }}</strong></div>{% endfor %}

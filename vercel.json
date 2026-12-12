@@ -3,5 +3,12 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/symphony/:old(desert-coolers|tower-coolers|personal-coolers|tower-fans)/",
+      "destination": "/symphony/",
+      "permanent": true
+    }
+  ]
 }

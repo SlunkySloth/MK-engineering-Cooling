@@ -13,7 +13,7 @@ The product catalogue covers three brands MK Engineering deals in:
 | Brand | Products | Source of data |
 |---|---|---|
 | Western Equipments (Western Refrigeration) | 192 (140 with detail pages) | Capture of westernequipments.com in `source/` |
-| Symphony | 65 air coolers and tower fans | `fetch-symphony.py` → `source/symphony/` |
+| Symphony | 16 commercial and industrial coolers (Venti-Cool, Movicool, Air Force, Bonaire) | `fetch-symphony.py` → `source/symphony/` (from symphonyventicool.com) |
 | Elanpro | 206 commercial and pharma refrigeration | `fetch-elanpro.py` → `source/elanpro/` |
 
 ## Commands
@@ -53,7 +53,7 @@ Pushing to `main` on GitHub (`SlunkySloth/MK-engineering-Cooling`) deploys autom
 
 ## Rules that matter
 
-- **Never show prices** for Symphony or Elanpro. Prices exist in the captured data but are deliberately not published.
+- **Never show prices** for Symphony or Elanpro. Elanpro prices exist in the captured data but are deliberately not published; the Symphony capture has none.
 - **Keep the design language**: tokens in `:root` of `site.css` (brand `#673fff`, ink `#0b1b2b`, Manrope, 16px radius), the card and tile styles, and the brand-switching mega menu. New pages should reuse existing templates and macros.
 - **One CSS file, one JS file, no frameworks or CDNs.** Pages must work without JS; JS only enhances.
 - **Escape anything from captured data.** Templates autoescape; only use `|safe` on values the extractors already sanitised.

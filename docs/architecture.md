@@ -57,7 +57,7 @@ Every product is a dict like the one below. Dealer brands produce it in `symphon
 | `base.html` | Shell: SVG icon sprite, top bar, header with the **brand mega menu** (`brand_menu` global), mobile drawer, footer, search, enquiry and compare dialogs. The Company, Service and Blog nav items are commented out ("Hidden for now"). |
 | `macros.html` | `icon`, `img` (responsive `<img>` from `Images.get`), `crumbs`, `page_head`, `product_card`, `buttons`, `text_blocks`, `section`, `cta` |
 | `catalog.html` | Every listing: optional range tiles (`tiles`, otherwise `range_cards`), sidebar tree (`tree`, `tree_root`), chips, toolbar, product grid |
-| `product.html` | Product detail: gallery and lightbox, highlights, actions, key features, spec table, hotspots, related products |
+| `product.html` | Product detail: gallery and lightbox, description (if any), highlights, actions, key features, spec table, hotspots, related products |
 | `home.html`, `content.html`, `contact.html`, `blog.html`, `post.html`, `compare.html`, `404.html` | The rest |
 
 ## Mega menu data
@@ -66,8 +66,8 @@ Every product is a dict like the one below. Dealer brands produce it in `symphon
 
 ```python
 {'name': 'Symphony', 'logo': '/wp-content/uploads/mk/brands/symphony.png', 'href': '/symphony/',
- 'count': 65, 'text': 'Air coolers & tower fans',
- 'columns': [{'title': 'Air coolers', 'items': [{'label', 'path', 'thumb', 'range'}, ...]}, ...]}
+ 'count': 16, 'text': 'Commercial & industrial air coolers',
+ 'columns': [{'title': 'Coolers', 'items': [{'label', 'path', 'thumb', 'range'}, ...]}, ...]}
 ```
 
 - Western comes first and uses `menu_columns`, built from the captured Western menu and grouped into 'Display & freezing', 'Kitchen & bar' and 'Specialty & retail'.
