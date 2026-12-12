@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ meta_title or site.name }}</title>
 {% if meta_description %}<meta name="description" content="{{ meta_description }}">{% endif %}
+{# Keywords: the products on this page (all of them on catalogue pages), else every brand and range #}
+{% set kw = [] %}
+{% if p is defined and p and p.name %}
+  {% set pb = p.brand or 'Western' %}{% set _ = kw.extend([pb ~ ' ' ~ p.name, p.name, pb ~ ' ' ~ p.primary_cat_name, p.sub or '', p.model or '']) %}
+{% elif items is defined and items %}
+  {% set _ = kw.append(title or '') %}{% for i in items %}{% set _ = kw.append((i.brand or 'Western') ~ ' ' ~ i.name) %}{% endfor %}
+{% else %}
+  {% for b in brand_menu %}{% set _ = kw.append(b.name) %}{% for c in b.columns %}{% for m in c['items'] %}{% set _ = kw.append(b.name ~ ' ' ~ m.label) %}{% endfor %}{% endfor %}{% endfor %}
+{% endif %}
+{% set _ = kw.extend([site.name, 'refrigeration dealers in Trichy', 'cooler dealers in Trichy', 'refrigeration dealers in Madurai']) %}
+<meta name="keywords" content="{{ kw|select|map('striptags')|unique|join(', ') }}">
 <meta property="og:title" content="{{ meta_title or site.name }}">
 {% if meta_description %}<meta property="og:description" content="{{ meta_description }}">{% endif %}
 <meta property="og:type" content="website">

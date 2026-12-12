@@ -389,7 +389,7 @@ class Site:
                 section='products', meta_title=f"{name} {p['name']} – {p.get('sub') or p['primary_cat_name']} | {self.config['name']}",
                 meta_description=f"{name} {p['name']} {(p.get('sub') or p['primary_cat_name']).lower()}. " +
                                  ', '.join(html.unescape(re.sub('<[^>]+>', ' ', f"{s['label']} {s['value']}")).strip()
-                                           for s in p['specs'][:3] if s['label']) + '.'))
+                                           for s in p['specs'][:3] if s['label']) + f". Available from {self.config['name']} in Madurai and Trichy."))
 
     def build(self):
         t0 = time.time()
