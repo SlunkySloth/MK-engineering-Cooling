@@ -16,6 +16,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
+from PIL import Image
 
 import extract as X
 import mk_content as MK
@@ -592,13 +593,13 @@ class Site:
 
         # Static assets
         shutil.copytree(SRC / 'assets', DIST / 'assets')
-        favicon = self.images.resolve(self.config['favicon'])
-        if favicon:
-            for key in ('favicon', 'touch_icon'):
-                f = X.SOURCE / self.config[key].lstrip('/')
-                dst = DIST / self.config[key].lstrip('/')
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, dst)
+        # Icons and the link-preview image are served as files, not as converted WebP
+        for key in ('favicon', 'touch_icon', 'share_image', 'logo'):
+            f = X.SOURCE / self.config[key].lstrip('/')
+            dst = DIST / self.config[key].lstrip('/')
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dst)
+        Image.open(X.SOURCE / self.config['favicon'].lstrip('/')).save(DIST / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 
         made, total, removed = self.images.render()
         print(f'{len(self.pages)} pages, {total} images ({made} converted, {removed} removed) in {time.time() - t0:.1f}s')

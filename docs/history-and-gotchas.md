@@ -26,6 +26,7 @@
   - MK's own copy lives in `src/mk_content.py`: home hero, About, Service, and the `REWRITES` that reword captured "Western offers…" text.
   - Western's corporate pages and blog are no longer published (`REMOVED_PATHS` in `build.py`; any link to them goes to `/about-us/`).
   - Product and category text still names Western as the *product brand*, which is correct.
+- **Icons and link previews:** `site.json` `favicon`, `touch_icon` and `share_image` (1200×630, used as `og:image`) are MK's own files in `source/wp-content/uploads/mk/`; the build copies them, plus `logo`, as plain files and writes `/favicon.ico`. They must not point at Western files: WhatsApp and Google fall back to the touch icon when `og:image` is missing.
 - **Industries is hidden (Dec 2026, owner's request):** the nav tab, drawer entry, home "Industries we serve" section and the `/industries/` page are commented out (`{# ... #}` in `base.html`/`home.html`, `PAGE_TITLES` in `build.py`); `vercel.json` sends `/industries/` to `/products/`. Uncomment those to restore it and drop the redirect.
 - **Products mega menu:** opens as the brand list only; hovering a brand widens it and fades in that brand's ranges (`site.js`, `.menu--mega` in `site.css`). Columns over 6 ranges are split in two in `build.py`.
 - **Industries page (when shown):** still Western's captured content, reworded via `mk_content.REWRITES`. Check new sentences there if the capture changes.

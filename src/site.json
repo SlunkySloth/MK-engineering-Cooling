@@ -5,8 +5,9 @@
   "alternate_names": ["MK Engg", "MK Engineering Trichy", "MK Engineering Madurai"],
   "tagline": "Commercial refrigeration supply, installation and service across Tamil Nadu, from our offices in Trichy and Madurai",
   "logo": "/wp-content/uploads/mk/mk-engineering-logo.png",
-  "favicon": "/wp-content/uploads/mk/mk-engineering-icon.png",
-  "touch_icon": "/wp-content/uploads/2024/08/cropped-logo-1-180x180.png",
+  "favicon": "/wp-content/uploads/mk/mk-engineering-favicon.png",
+  "touch_icon": "/wp-content/uploads/mk/mk-engineering-touch-icon.png",
+  "share_image": "/wp-content/uploads/mk/mk-engineering-share.png",
   "email": "mkengineering.mdu@gmail.com",
   "emails": [
     "mkengineering.mdu@gmail.com",
