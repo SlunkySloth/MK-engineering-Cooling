@@ -26,7 +26,9 @@
   - MK's own copy lives in `src/mk_content.py`: home hero, About, Service, and the `REWRITES` that reword captured "Western offers…" text.
   - Western's corporate pages and blog are no longer published (`REMOVED_PATHS` in `build.py`; any link to them goes to `/about-us/`).
   - Product and category text still names Western as the *product brand*, which is correct.
-- **Industries page:** still Western's captured content, reworded via `mk_content.REWRITES`. Check new sentences there if the capture changes.
+- **Industries is hidden (Dec 2026, owner's request):** the nav tab, drawer entry, home "Industries we serve" section and the `/industries/` page are commented out (`{# ... #}` in `base.html`/`home.html`, `PAGE_TITLES` in `build.py`); `vercel.json` sends `/industries/` to `/products/`. Uncomment those to restore it and drop the redirect.
+- **Products mega menu:** opens as the brand list only; hovering a brand widens it and fades in that brand's ranges (`site.js`, `.menu--mega` in `site.css`). Columns over 6 ranges are split in two in `build.py`.
+- **Industries page (when shown):** still Western's captured content, reworded via `mk_content.REWRITES`. Check new sentences there if the capture changes.
 - **Analytics and email:** not set up; see `docs/deployment.md`.
 - **Local SEO:** `/cooler-dealers-trichy/` targets "cooler dealers in Trichy"; its text is `mk_content.trichy_page`, schema is `mk_content.business`/`organization`. A Madurai page could follow the same pattern.
 - **Western listing-only products:** 52 products and the brochure PDFs link to westernequipments.com.

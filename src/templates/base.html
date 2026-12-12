@@ -70,9 +70,9 @@
           <div class="mega__brands">
             <p class="mega__title">Brands</p>
             {% for b in brand_menu %}
-            <a class="mega__brand{% if loop.first %} is-active{% endif %}" href="{{ b.href }}" data-brand="{{ loop.index0 }}">
+            <a class="mega__brand" href="{{ b.href }}" data-brand="{{ loop.index0 }}">
               <span class="mega__logo">{{ img(b.logo, [200], alt='', sizes='88px') }}</span>
-              <span><strong>{{ b.name }}</strong><small>{{ b.text }} · {{ b.count }} models</small></span>
+              <span><strong>{{ b.name }}</strong></span>
               {{ icon('right') }}
             </a>
             {% endfor %}
@@ -82,7 +82,7 @@
             </div>
           </div>
           {% for b in brand_menu %}
-          <div class="mega__panel" data-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+          <div class="mega__panel" data-panel="{{ loop.index0 }}" hidden>
             <div class="mega__cols">
               {% for col in b.columns %}
               <div class="mega__col">
@@ -101,12 +101,14 @@
           {% endfor %}
         </div>
       </div>
+{# Industries hidden at the owner's request (Dec 2026). Uncomment this and PAGE_TITLES in build.py to bring it back.
       <div class="nav__item">
         <a class="nav__link" href="/industries/" {% if section == 'industries' %}aria-current="page"{% endif %}>Industries {{ icon('down') }}</a>
         <div class="menu">
           {% for m in site.industries_nav %}<a href="{{ m.path }}"><strong>{{ m.label }}</strong></a>{% endfor %}
         </div>
       </div>
+#}
       <div class="nav__item">
         <a class="nav__link" href="/about-us/" {% if section == 'company' %}aria-current="page"{% endif %}>Company {{ icon('down') }}</a>
         <div class="menu">
@@ -145,10 +147,12 @@
           {% endfor %}
         </div>
       </details>
+{# Industries hidden at the owner's request (Dec 2026). Uncomment this and PAGE_TITLES in build.py to bring it back.
       <details>
         <summary>Industries {{ icon('down') }}</summary>
         <div>{% for m in site.industries_nav %}<a href="{{ m.path }}">{{ m.label }}</a>{% endfor %}</div>
       </details>
+#}
       <details>
         <summary>Company {{ icon('down') }}</summary>
         <div>{% for m in site.company_nav %}<a href="{{ m.path }}">{{ m.label }}</a>{% endfor %}</div>

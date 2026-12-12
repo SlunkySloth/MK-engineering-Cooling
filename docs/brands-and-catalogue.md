@@ -44,6 +44,20 @@ The Symphony section shows Symphony's commercial and industrial range from **sym
 - **Prices:** Elanpro lists none (all 0). Nothing to hide.
 - **Logo:** Elanpro's site only has a white logo. It was recoloured to Elanpro blue `#005FAF` and saved as `source/wp-content/uploads/mk/brands/elanpro.png`.
 
+## Blue Star
+
+- **Fetch:** `fetch-bluestar.py` reads two sources into `source/bluestar/products.json` and `img/` (up to 6 photos each, reused between runs):
+  - **bluestarindia.com/products:** a breadth-first crawl of the product tree. Each series page's `__NEXT_DATA__` holds `pageProps.product` (a dict on 4-level pages, a one-item list on 5-level pages): `Product_Name`, `Product_Description`, `Product_Image`, `Product_Features.Title_Desc`, `Product_Range`. Room ACs and air coolers there only link to the shop, so they are skipped.
+  - **consumer.bluestarindia.com (Shopify):** `products.json` for room ACs and air coolers; field-trial and test items (`exclude-from-search`) and duplicate titles are dropped. Features come from the `.rich-text` blocks, specs from `#mx_t_s_dams_metafields` rows, labelled with Blue Star's two spec-label JSON files on the Shopify CDN. Prices are not captured.
+  - Also saves the Blue Star logo to `source/wp-content/uploads/mk/brands/bluestar.png`.
+- **Module:** `src/bluestar.py`, `ROOT_PATH='/blue-star/'`. Seven ranges in two menu columns; `sub` is Blue Star's second-level range (site) or AC/cooler type from the title (shop). Shop titles are tidied by `shop_name()`.
+
+## Carrier
+
+- **Source:** the **US** site (carrier.com/us/en), residential and commercial equipment, as the owner asked. Commercial controls, sensors, building automation and software are left out. VRF pages use a different layout and are not captured.
+- **Fetch:** `fetch-carrier.py` takes product URLs from `carrier.com/us/en/sitemap.xml` for the categories in `CATEGORIES`, and reads each page's hero (`.cmp-pdp-hero-benefits__card`: name, tagline, feature tags), overview (`.cmp-overview__text`), headline stats (`.cmp-stat-basic`) and model (JSON-LD, parsed leniently because some pages have malformed JSON). One photo per product. Earlier captures are reused; `--fresh` refetches all.
+- **Module:** `src/carrier.py`, `ROOT_PATH='/carrier/'`. Stats become the spec table (repeated labels merged as "a / b"); three menu columns: home heating & cooling, home air quality & controls, commercial.
+
 ## Adding another dealer brand
 
 1. **Write `fetch-<brand>.py`.** It should save the raw data plus WebP photos into `source/<brand>/`. Prefer an official JSON feed (Shopify `products.json` or WooCommerce Store API) over HTML scraping, and keep the request rate low.

@@ -9,6 +9,11 @@
       "source": "/symphony/:old(desert-coolers|tower-coolers|personal-coolers|tower-fans)/",
       "destination": "/symphony/",
       "permanent": true
+    },
+    {
+      "source": "/industries/",
+      "destination": "/products/",
+      "permanent": false
     }
   ]
 }

@@ -15,6 +15,8 @@ The product catalogue covers three brands MK Engineering deals in:
 | Western Equipments (Western Refrigeration) | 192 (140 with detail pages) | Capture of westernequipments.com in `source/` |
 | Symphony | 16 commercial and industrial coolers (Venti-Cool, Movicool, Air Force, Bonaire) | `fetch-symphony.py` → `source/symphony/` (from symphonyventicool.com) |
 | Elanpro | 206 commercial and pharma refrigeration | `fetch-elanpro.py` → `source/elanpro/` |
+| Blue Star | 122: 57 commercial series (bluestarindia.com) plus 65 room ACs and air coolers (consumer shop) | `fetch-bluestar.py` → `source/bluestar/` |
+| Carrier | 238 US residential and commercial equipment models (carrier.com/us/en) | `fetch-carrier.py` → `source/carrier/` |
 
 ## Commands
 
@@ -24,6 +26,8 @@ python validate.py                               # check dist/ for missing asset
 python -m http.server 8080 --directory dist      # preview at http://localhost:8080
 python fetch-symphony.py                         # refresh Symphony data and photos (network)
 python fetch-elanpro.py                          # refresh Elanpro data and photos (network)
+python fetch-bluestar.py                         # refresh Blue Star data and photos (network)
+python fetch-carrier.py                          # refresh Carrier data and photos (network; --fresh refetches all)
 ```
 
 Python 3 with `beautifulsoup4`, `lxml`, `jinja2`, `markupsafe` and `Pillow`. There is no requirements file and no test suite: `validate.py` plus a visual check in a browser is the test.
@@ -41,19 +45,19 @@ Pushing to `main` on GitHub (`SlunkySloth/MK-engineering-Cooling`) deploys autom
 | `src/site.json` | Company name, logo, phones, emails, locations, social links, brand and client logos, menus. **Edit this to rebrand.** |
 | `src/build.py` | Build entry point (`Site` class): extraction, rendering, search index, compare data, images |
 | `src/extract.py` | Reads the Western capture in `source/` (products, categories, pages, blog) |
-| `src/symphony.py`, `src/elanpro.py` | Turn captured brand data into products in the shared shape |
+| `src/symphony.py`, `src/elanpro.py`, `src/bluestar.py`, `src/carrier.py` | Turn captured brand data into products in the shared shape |
 | `src/mk_content.py` | MK Engineering's own text: home hero, About and Service pages, rewording of captured Western self-descriptions |
 | `src/images.py` | Converts images to responsive WebP in `dist/img/` (cached between builds) |
 | `src/templates/` | Jinja2 templates; `base.html` has the header, mega menu, drawer, footer and dialogs |
 | `src/assets/` | The only CSS (`site.css`) and JS (`site.js`) files, plus the Manrope font |
-| `source/` | Read-only input: the Western capture, `symphony/`, `elanpro/`, and MK's own assets in `wp-content/uploads/mk/` |
+| `source/` | Read-only input: the Western capture, `symphony/`, `elanpro/`, `bluestar/`, `carrier/`, and MK's own assets in `wp-content/uploads/mk/` |
 | `dist/` | Generated output. Never edit by hand; it is wiped and rebuilt each build (except `dist/img/`). |
 | `brand/logo-options/` | Logo concepts drawn during the project (not used by the site) |
 | `mirror.py`, `finalize.py`, `repair-assets.py` | One-off tools from the original capture; not part of the normal build |
 
 ## Rules that matter
 
-- **Never show prices** for Symphony or Elanpro. Elanpro prices exist in the captured data but are deliberately not published; the Symphony capture has none.
+- **Never show prices** for any dealer brand. Elanpro prices exist in the captured data but are deliberately not published; the Symphony capture has none.
 - **Keep the design language**: tokens in `:root` of `site.css` (brand `#673fff`, ink `#0b1b2b`, Manrope, 16px radius), the card and tile styles, and the brand-switching mega menu. New pages should reuse existing templates and macros.
 - **One CSS file, one JS file, no frameworks or CDNs.** Pages must work without JS; JS only enhances.
 - **Escape anything from captured data.** Templates autoescape; only use `|safe` on values the extractors already sanitised.

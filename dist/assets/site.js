@@ -29,17 +29,41 @@
   $$('[data-drawer-close]').forEach(b => b.addEventListener('click', () => toggleDrawer(false)));
   drawer?.addEventListener('click', e => { if (e.target.closest('a')) toggleDrawer(false); });
 
-  /* Products mega menu: hovering or focusing a brand shows its ranges */
+  /* Products mega menu: opens with the brand list only; hovering or focusing a brand
+     widens the menu to the right and fades in that brand's ranges */
   $$('[data-mega]').forEach(menu => {
-    const tabs = $$('[data-brand]', menu), panels = $$('[data-panel]', menu);
+    const item = menu.closest('.nav__item'), tabs = $$('[data-brand]', menu), panels = $$('[data-panel]', menu);
+    let timer;
+    const place = () => {  // as close under the tab as the widened menu allows
+      const r = item.getBoundingClientRect(), w = Math.min(1100, innerWidth - 32);
+      const left = Math.max(16, Math.min(r.left - 12, innerWidth - 16 - w));
+      const set = (k, v) => item.style.setProperty(k, v + 'px');
+      set('--mega-x', left - r.left); set('--mega-w', w); set('--bridge-w', r.right - left); set('--bridge-h', r.height + 4);
+    };
+    place();
+    addEventListener('resize', place);
+    item.addEventListener('mouseenter', place);
     const show = i => {
+      clearTimeout(timer);
+      menu.classList.add('is-expanded');
       tabs.forEach(t => t.classList.toggle('is-active', t.dataset.brand === i));
       panels.forEach(p => { p.hidden = p.dataset.panel !== i; });
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-shown')));
+    };
+    const collapse = () => {
+      timer = setTimeout(() => {
+        if (item.matches(':hover, :focus-within')) return;
+        menu.classList.toggle('is-expanded', false);
+        menu.classList.toggle('is-shown', false);
+        tabs.forEach(t => t.classList.toggle('is-active', false));
+      }, 200);  // after the menu has faded out
     };
     tabs.forEach(t => {
       t.addEventListener('mouseenter', () => show(t.dataset.brand));
       t.addEventListener('focus', () => show(t.dataset.brand));
     });
+    item.addEventListener('mouseleave', collapse);
+    item.addEventListener('focusout', collapse);
   });
 
   /* Close desktop menus on Escape */

@@ -3,6 +3,7 @@
     python src/build.py           # full build
     python src/build.py --dump    # also write extracted data to build-data.json
 """
+import math
 import hashlib
 import html
 import json
@@ -18,6 +19,8 @@ from markupsafe import Markup
 
 import extract as X
 import mk_content as MK
+import bluestar
+import carrier
 import elanpro
 import symphony
 from images import Images
@@ -27,13 +30,20 @@ SRC = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
 ORIGIN = X.ORIGIN
 
-PAGE_TITLES = {'/industries/': ('Industries', 'industries')}  # captured pages still published
+# Industries is hidden at the owner's request (Dec 2026); restore this line and the commented-out
+# Industries blocks in base.html and home.html to bring it back.
+# PAGE_TITLES = {'/industries/': ('Industries', 'industries')}  # captured pages still published
+PAGE_TITLES = {}
 # Western's own corporate pages and blog are not published; MK writes its own About and Service pages.
 REMOVED_PATHS = ('/factories/', '/research/', '/sustainability/', '/careers/', '/no-gift-policy/',
                  '/cashback-offers/', '/blog/')
 SKIP_SECTIONS = {'E-Waste Location'}  # interactive locator that depended on the old server
 TYPOS = {'Recommeded products': 'Recommended products', 'Lenght:': 'Length:', 'expIore': 'explore'}
 SPEC_PRIORITY = ['gross vol', 'net vol', 'capacity', 'production', 'ice production', 'temperature', 'storage', 'external dimension', 'dimension', 'refrigerant']
+
+
+def models(n):
+    return f"{n} model{'s' if n != 1 else ''}"
 
 
 def fix_typos(s):
@@ -113,7 +123,7 @@ class Site:
         self.home = json.loads(MK.rewrite(json.dumps(self.home, ensure_ascii=False)))
         self.aliases = self.cat['aliases']
         # Dealer brands shown alongside the Western catalogue, in menu order.
-        self.brands = [dict(mod.catalogue(), mod=mod) for mod in (symphony, elanpro)]
+        self.brands = [dict(mod.catalogue(), mod=mod) for mod in (symphony, elanpro, bluestar, carrier)]
         self.brands = [b for b in self.brands if b['products']]
         print(f'extracted in {time.time() - t:.1f}s: {len(self.cat["products"])} products, '
               f'{len(self.cat["categories"])} categories, {len(self.posts)} posts, '
@@ -274,8 +284,12 @@ class Site:
                 {'name': mod.NAME, 'logo': brand_logo.get(mod.NAME), 'href': mod.ROOT_PATH,
                  'count': len(b['products']), 'text': mod.MENU_TEXT,
                  'columns': [{'title': title, 'items': [{'label': bcats[p]['name'], 'path': p, 'thumb': bcats[p]['thumb'],
-                                                         'range': f"{bcats[p]['count']} models"} for p in paths]}
+                                                         'range': models(bcats[p]['count'])} for p in paths]}
                              for title, paths in b['groups'] if paths]})
+        for b in brand_menu:  # long columns are split in two, so the menu stays within the screen height
+            b['columns'] = [{'title': c['title'] if k == 0 else ' ', 'items': c['items'][k:k + n]}
+                            for c in b['columns'] for n in [math.ceil(len(c['items']) / max(1, math.ceil(len(c['items']) / 6)))]
+                            for k in range(0, len(c['items']), n)]
         env.globals.update(
             site=self.config, images=self.img, asset=lambda n: f'/assets/{n}?v={hashes[n]}',
             menu_columns=menu_columns, brand_menu=brand_menu, product_total=len(self.cat['products']),
@@ -379,10 +393,10 @@ class Site:
         common = dict(range_cards=range_cards)
 
         # Home
-        industries_links = {'Hotels': '/industries/#foodservice', 'Cafe': '/industries/#foodservice',
-                            'Retail': '/industries/#retail', 'Bar': '/industries/#beverage'}
-        for ind in self.home['industries']:
-            ind['href'] = next((v for k, v in industries_links.items() if ind['title'].startswith(k)), '/industries/')
+        # industries_links = {'Hotels': '/industries/#foodservice', 'Cafe': '/industries/#foodservice',
+        #                     'Retail': '/industries/#retail', 'Bar': '/industries/#beverage'}
+        # for ind in self.home['industries']:
+        #     ind['href'] = next((v for k, v in industries_links.items() if ind['title'].startswith(k)), '/industries/')
         removed_banners = {'/wp-content/uploads/2026/07/Vending-Machine-Western-Refrigeration.png',
                            '/wp-content/uploads/2025/07/Western-Refrigeration.webp'}
         self.home['banners'] = [b for b in self.home['banners'] if b['img'] not in removed_banners]

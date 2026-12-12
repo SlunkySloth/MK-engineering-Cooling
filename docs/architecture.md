@@ -7,7 +7,7 @@
 1. **Load** (`Site.load`)
    - `extract.catalogue()` reads the Western capture: products, the category tree (52), tags and one alias URL.
    - `extract.home()`, `timeline()`, `blog()`, `contact()`, `menu_products()` and `content_page()` read the other Western pages.
-   - `self.brands` holds the dealer brands, in menu order: `[symphony.catalogue(), elanpro.catalogue()]`, each with `mod` set to its module. A brand with no captured data is skipped.
+   - `self.brands` holds the dealer brands, in menu order: `[symphony, elanpro, bluestar, carrier]` catalogues, each with `mod` set to its module. A brand with no captured data is skipped.
    - `self.generated` is the set of every URL that will be written, so `link()` can tell internal links from links to elsewhere.
 2. **Clean** `dist/`. Everything except `dist/img/` is deleted, so WebP conversions are reused.
 3. **Render** with Jinja2 (`Site.env` sets the filters and globals):
