@@ -74,13 +74,13 @@ def pages(site, brands):
                 p('Every project gets a <strong>cost-effective</strong> proposal: equipment sized correctly for the job, '
                   'so you get the cooling you need without paying for capacity you don’t.'),
                 p('In August 2025 we opened our second branch in Trichy, bringing faster supply, installation and service '
-                  'to central Tamil Nadu.'),
+                  'all over Tamil Nadu.'),
             ], buttons=[{'text': 'Browse products', 'href': '/products/'}, {'text': 'Contact us', 'href': '/contact-us/'}]),
             section('Our journey', 'Milestones', cards=[
                 card('Started in Madurai', f'{COMPANY} opens in Madurai, supplying cooling solutions to local businesses '
                      'and homes.', eyebrow='2023'),
-                card('Second branch in Trichy', 'Our Trichy branch opens, extending supply and service across central '
-                     'Tamil Nadu.', eyebrow='August 2025'),
+                card('Second branch in Trichy', 'Our Trichy branch opens, extending supply and service '
+                     'all over Tamil Nadu.', eyebrow='August 2025'),
                 card('Serving Tamil Nadu', 'Supply, projects, installation and service across every district of Tamil Nadu '
                      'except Chennai.', eyebrow='Today'),
             ]),
