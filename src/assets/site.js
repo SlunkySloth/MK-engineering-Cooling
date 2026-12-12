@@ -331,11 +331,21 @@
       lines.push(`${label}: ${v}`);
     }
     const subject = form.dataset.subject + (fd.get('product') ? ` – ${fd.get('product')}` : '');
-    const href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    location.href = href;
+    const body = lines.join('\n');
+    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Computers: a Gmail draft in a new tab. Phones: the email app (Gmail on most Android phones),
+    // because Gmail's web compose link does not work on mobile.
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const phone = matchMedia('(pointer: coarse)').matches;
+    const opened = !phone && window.open(gmail, '_blank');  // not 'noopener': with it, open() always returns null
+    if (opened) opened.opener = null;
+    else location.href = mailto;
     let status = $('.form-status', form);
     if (!status) { status = document.createElement('p'); status.className = 'form-status'; status.setAttribute('role', 'status'); form.append(status); }
-    status.innerHTML = `Your email app should open with the details filled in. If it doesn't, email <a href="mailto:${SITE.email}">${SITE.email}</a> or call ${SITE.phone}.`;
+    status.innerHTML = (phone || !opened
+      ? `Your email app should open with the details filled in. <a href="${gmail}" target="_blank" rel="noopener">Use Gmail instead</a>.`
+      : `Gmail has opened in a new tab with your request filled in: press Send there. Not using Gmail? <a href="${mailto}">Open your email app</a>.`)
+      + ` You can also email <a href="mailto:${SITE.email}">${SITE.email}</a> or call ${SITE.phone}.`;
   }));
 
   /* Share */
