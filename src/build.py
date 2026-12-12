@@ -117,6 +117,13 @@ class Site:
     def load(self):
         t = time.time()
         self.cat = X.catalogue()
+        # Models the capture only saw in listings get their own page here too, so no product links to Western's site
+        for p in self.cat['products'].values():
+            if not p['local']:
+                big = re.sub(r'-\d+x\d+(\.\w+)$', r'\1', p['thumb'] or '')
+                if big and (X.SOURCE / big.lstrip('/')).exists():
+                    p['images'] = [big]
+                p.update(local=True, description=f"{p['primary_cat_name']}. Contact us for full specifications, pricing and installation.")
         # Hoshizaki ranges come from the Western capture; move them into their own brand section.
         hz, self.moved = hoshizaki.split(self.cat, self.key_specs, ORIGIN)
         self.home = X.home()

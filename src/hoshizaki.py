@@ -62,7 +62,7 @@ def split(cat, key_specs, origin):
         products[url] = {
             'url': url, 'name': name, 'title': name, 'brand': NAME, 'local': p['local'],
             'href': url if p['local'] else origin + old,
-            'description': '', 'images': p['images'], 'thumb': p.get('thumb') or p.get('list_thumb'),
+            'description': p.get('description', ''), 'images': p['images'], 'thumb': p.get('thumb') or p.get('list_thumb'),
             'specs': p['specs'], 'key_specs': key_specs(p['specs']), 'features': [],
             'notes': p['notes'], 'hotspot': p['hotspot'], 'brochure': p['brochure'], 'tags': [],
             'related': [urls[r] for r in p['related'] if r in urls],
@@ -85,6 +85,9 @@ def split(cat, key_specs, origin):
         if target in moved:
             moved[alias] = moved[target]
             del cat['aliases'][alias]
+    for tag, t in cat['tags'].items():  # Western tags whose models all moved point at the Hoshizaki range instead
+        if t['members'] and all(m in urls for m in t['members']):
+            moved[tag] = products[urls[t['members'][0]]]['primary_cat']
     for p in wp.values():
         p['related'] = [r for r in p['related'] if r in wp]
     for c in cats.values():

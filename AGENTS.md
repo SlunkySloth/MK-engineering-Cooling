@@ -13,7 +13,7 @@ The product catalogue covers three brands MK Engineering deals in:
 | Brand | Products | Source of data |
 |---|---|---|
 | Western Equipments (Western Refrigeration) | 107 | Capture of westernequipments.com in `source/` |
-| Hoshizaki | 85: ice machines (36) and stainless steel refrigerators (49), 62 with detail pages | Split out of the Western capture by `src/hoshizaki.py` |
+| Hoshizaki | 85: ice machines (36) and stainless steel refrigerators (49) | Split out of the Western capture by `src/hoshizaki.py` |
 | Symphony | 16 commercial and industrial coolers (Venti-Cool, Movicool, Air Force, Bonaire) | `fetch-symphony.py` → `source/symphony/` (from symphonyventicool.com) |
 | Elanpro | 206 commercial and pharma refrigeration | `fetch-elanpro.py` → `source/elanpro/` |
 | Blue Star | 122: 57 commercial series (bluestarindia.com) plus 65 room ACs and air coolers (consumer shop) | `fetch-bluestar.py` → `source/bluestar/` |
