@@ -14,6 +14,401 @@
       "source": "/industries/",
       "destination": "/products/",
       "permanent": false
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm-1000ake-n/",
+      "destination": "/hoshizaki/product/fm-1000ake-n/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm-600ake-n/",
+      "destination": "/hoshizaki/product/fm-600ake-n/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm-80ke/",
+      "destination": "/hoshizaki/product/fm-80ke/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm150ke-n/",
+      "destination": "/hoshizaki/product/fm150ke-n/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm150ke/",
+      "destination": "/hoshizaki/product/fm150ke/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm300ake-n/",
+      "destination": "/hoshizaki/product/fm300ake-n/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm300ake/",
+      "destination": "/hoshizaki/product/fm300ake/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/fm480ake/",
+      "destination": "/hoshizaki/product/fm480ake/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/ice-makers/im-240a-hc1/",
+      "destination": "/hoshizaki/product/im-240a-hc1/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/ice-makers/km-100s-hc1/",
+      "destination": "/hoshizaki/product/km-100s-hc1/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/storage-bins/b301/",
+      "destination": "/hoshizaki/product/b301/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/storage-bins/b501/",
+      "destination": "/hoshizaki/product/b501/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ice-machine/hoshizaki-ice-machine/storage-bins/b801/",
+      "destination": "/hoshizaki/product/b801/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/static-cooling/preparation-table/rtsw137ms4-gnte/",
+      "destination": "/hoshizaki/product/rtsw137ms4-gnte/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/static-cooling/preparation-table/rtsw137ms4-gnts/",
+      "destination": "/hoshizaki/product/rtsw137ms4-gnts/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/static-cooling/preparation-table/rtsw97ms4-gnte/",
+      "destination": "/hoshizaki/product/rtsw97ms4-gnte/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/static-cooling/preparation-table/rtsw97ms4-gnts/",
+      "destination": "/hoshizaki/product/rtsw97ms4-gnts/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdw137ms4-33/",
+      "destination": "/hoshizaki/product/rtdw137ms4-33/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdw187ms4-333/",
+      "destination": "/hoshizaki/product/rtdw187ms4-333/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdwl137ms3-22/",
+      "destination": "/hoshizaki/product/rtdwl137ms3-22/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdwl187ms3-222/",
+      "destination": "/hoshizaki/product/rtdwl187ms3-222/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdwl97ms3-2/",
+      "destination": "/hoshizaki/product/rtdwl97ms3-2/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdwp137ms3-33/",
+      "destination": "/hoshizaki/product/rtdwp137ms3-33/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/drawers/rtdwp187ms3-333/",
+      "destination": "/hoshizaki/product/rtdwp187ms3-333/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh120ms4/",
+      "destination": "/hoshizaki/product/rtwh120ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh126ls4-gd/",
+      "destination": "/hoshizaki/product/rtwh126ls4-gd/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh127ms4-gn/",
+      "destination": "/hoshizaki/product/rtwh127ms4-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh150ms4/",
+      "destination": "/hoshizaki/product/rtwh150ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh156ls4-gd/",
+      "destination": "/hoshizaki/product/rtwh156ls4-gd/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh177ms4-gn/",
+      "destination": "/hoshizaki/product/rtwh177ms4-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh180ms4/",
+      "destination": "/hoshizaki/product/rtwh180ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh186ls4-gd/",
+      "destination": "/hoshizaki/product/rtwh186ls4-gd/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwh70ms4/",
+      "destination": "/hoshizaki/product/rtwh70ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwp127ls3-gn/",
+      "destination": "/hoshizaki/product/rtwp127ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-chiller/rtwp177ls3-gn/",
+      "destination": "/hoshizaki/product/rtwp177ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftw127ms4-gn/",
+      "destination": "/hoshizaki/product/ftw127ms4-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftw150ms4/",
+      "destination": "/hoshizaki/product/ftw150ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftw156ls4-gd/",
+      "destination": "/hoshizaki/product/ftw156ls4-gd/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftw177ms4-gn/",
+      "destination": "/hoshizaki/product/ftw177ms4-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftw180ms4/",
+      "destination": "/hoshizaki/product/ftw180ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftw186ls4-gd/",
+      "destination": "/hoshizaki/product/ftw186ls4-gd/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftwh120ms4/",
+      "destination": "/hoshizaki/product/ftwh120ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftwh126ls4-gd/",
+      "destination": "/hoshizaki/product/ftwh126ls4-gd/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftwh70ms4/",
+      "destination": "/hoshizaki/product/ftwh70ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftwp127ls3-gn/",
+      "destination": "/hoshizaki/product/ftwp127ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/under-counter-product/under-counter-freezer/ftwp177ls3-gn/",
+      "destination": "/hoshizaki/product/ftwp177ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrw-126ms4/",
+      "destination": "/hoshizaki/product/hrw-126ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrw-76ms4/",
+      "destination": "/hoshizaki/product/hrw-76ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrwh-127ms4/",
+      "destination": "/hoshizaki/product/hrwh-127ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrwh-147ms4/",
+      "destination": "/hoshizaki/product/hrwh-147ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrwh-187ms4/",
+      "destination": "/hoshizaki/product/hrwh-187ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrwh-77ms4/",
+      "destination": "/hoshizaki/product/hrwh-77ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrwp147ls3-gn/",
+      "destination": "/hoshizaki/product/hrwp147ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-chiller/hrwp77ls3-gn/",
+      "destination": "/hoshizaki/product/hrwp77ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-combination/hrfwh-127ms4/",
+      "destination": "/hoshizaki/product/hrfwh-127ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-combination/hrfwh-77ms4/",
+      "destination": "/hoshizaki/product/hrfwh-77ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-freezer/hfw-147ms4/",
+      "destination": "/hoshizaki/product/hfw-147ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-freezer/hfw-187ms4/",
+      "destination": "/hoshizaki/product/hfw-187ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-freezer/hfw-77ms4/",
+      "destination": "/hoshizaki/product/hfw-77ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-freezer/hfw127ms4/",
+      "destination": "/hoshizaki/product/hfw127ms4/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-freezer/hfwp147ls3-gn/",
+      "destination": "/hoshizaki/product/hfwp147ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/product/stainless-steel/upright-product/upright-freezer/hfwp77ls3-gn/",
+      "destination": "/hoshizaki/product/hfwp77ls3-gn/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ice-machine/hoshizaki-ice-machine/",
+      "destination": "/hoshizaki/ice-machines/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ice-machine/hoshizaki-ice-machine/hoshizaki-ice-flakers/",
+      "destination": "/hoshizaki/ice-machines/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ice-machine/hoshizaki-ice-machine/ice-cuber-special-series/",
+      "destination": "/hoshizaki/ice-machines/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ice-machine/hoshizaki-ice-machine/ice-makers/",
+      "destination": "/hoshizaki/ice-machines/",
+      "permanent": true
+    },
+    {
+      "source": "/products/ice-machine/hoshizaki-ice-machine/storage-bins/",
+      "destination": "/hoshizaki/ice-machines/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/",
+      "destination": "/hoshizaki/under-counter-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/static-cooling/",
+      "destination": "/hoshizaki/preparation-tables/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/static-cooling/preparation-table/",
+      "destination": "/hoshizaki/preparation-tables/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/under-counter-product/",
+      "destination": "/hoshizaki/under-counter-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/under-counter-product/drawers/",
+      "destination": "/hoshizaki/under-counter-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/under-counter-product/preparation-table/",
+      "destination": "/hoshizaki/preparation-tables/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/under-counter-product/under-counter-chiller/",
+      "destination": "/hoshizaki/under-counter-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/under-counter-product/under-counter-freezer/",
+      "destination": "/hoshizaki/under-counter-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/upright-product/",
+      "destination": "/hoshizaki/upright-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/upright-product/upright-chiller/",
+      "destination": "/hoshizaki/upright-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/upright-product/upright-combination/",
+      "destination": "/hoshizaki/upright-refrigerators/",
+      "permanent": true
+    },
+    {
+      "source": "/products/stainless-steel/upright-product/upright-freezer/",
+      "destination": "/hoshizaki/upright-refrigerators/",
+      "permanent": true
     }
   ]
 }

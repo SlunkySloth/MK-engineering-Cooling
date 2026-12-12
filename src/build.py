@@ -21,6 +21,7 @@ import extract as X
 import mk_content as MK
 import bluestar
 import carrier
+import hoshizaki
 import elanpro
 import symphony
 from images import Images
@@ -88,6 +89,7 @@ class Site:
         if path and not path.endswith('/') and not re.search(r'\.\w{2,5}$', path):
             path += '/'
         path = self.aliases.get(path, path)
+        path = self.moved.get(path, path)
         if path.startswith(REMOVED_PATHS):
             return '/about-us/'
         if path in self.generated:
@@ -114,16 +116,18 @@ class Site:
     def load(self):
         t = time.time()
         self.cat = X.catalogue()
+        # Hoshizaki ranges come from the Western capture; move them into their own brand section.
+        hz, self.moved = hoshizaki.split(self.cat, self.key_specs, ORIGIN)
         self.home = X.home()
         self.timeline = X.timeline()
         self.posts = []  # Western's blog is not published
         self.contact = X.contact()
-        self.menu = X.menu_products()
+        self.menu = [[m for m in col if m['path'] not in self.moved] for col in X.menu_products()]
         self.content = {p: json.loads(MK.rewrite(json.dumps(X.content_page(p), ensure_ascii=False))) for p in PAGE_TITLES}
         self.home = json.loads(MK.rewrite(json.dumps(self.home, ensure_ascii=False)))
         self.aliases = self.cat['aliases']
         # Dealer brands shown alongside the Western catalogue, in menu order.
-        self.brands = [dict(mod.catalogue(), mod=mod) for mod in (symphony, elanpro, bluestar, carrier)]
+        self.brands = [dict(hz, mod=hoshizaki)] + [dict(mod.catalogue(), mod=mod) for mod in (symphony, elanpro, bluestar, carrier)]
         self.brands = [b for b in self.brands if b['products']]
         print(f'extracted in {time.time() - t:.1f}s: {len(self.cat["products"])} products, '
               f'{len(self.cat["categories"])} categories, {len(self.posts)} posts, '
@@ -135,6 +139,13 @@ class Site:
             n['count'] = sum(n['path'] in p['cats'] for p in products.values())
         for t in self.cat['tags'].values():
             t['members'] = [m for m in t['members'] if m in products]
+        self.cat['tags'] = {k: t for k, t in self.cat['tags'].items() if t['members']}
+        for p in products.values():
+            p['tags'] = [t for t in p['tags'] if t['path'] in self.cat['tags']]
+        for col in self.menu:  # Western's own ice machines only, so the captured 27-900 kg range no longer fits
+            for m in col:
+                if m['path'] == '/products/ice-machine/' and m['path'] in cats:
+                    m['range'] = models(cats[m['path']]['count'])
         for post in self.posts:
             words = sum(len(re.sub('<[^>]+>', '', b.get('html', '') + ' '.join(b.get('items', []))).split()) for b in post['body'])
             post['minutes'] = max(1, round(words / 200))
@@ -145,28 +156,34 @@ class Site:
         self.generated = {'/', '/products/', '/contact-us/', '/compare/', '/about-us/', '/service/', *PAGE_TITLES, *cats,
                           *self.cat['tags'], *(p for p, v in products.items() if v['local']),
                           *(post['url'] for post in self.posts), *self.aliases,
-                          *(p for b in self.brands for p in (b['mod'].ROOT_PATH, *b['categories'], *b['products']))}
+                          *(p for b in self.brands for p in (b['mod'].ROOT_PATH, *b['categories'],
+                                                               *(u for u, q in b['products'].items() if q.get('local', True))))}
 
-    def card(self, p):
-        if p.get('brand'):
-            return {
-                'name': p['name'], 'url': p['url'], 'href': p['url'], 'local': True, 'thumb': p['thumb'],
-                'cat': p.get('sub') or p['primary_cat_name'], 'cat_slugs': p['cat_slugs'], 'brand': p['brand'],
-                'key_specs': [{'label': s['label'], 'value': short(s['value'])} for s in p['key_specs']],
-                'search': re.sub(r'\s+', ' ', html.unescape(' '.join(
-                    [p['brand'], p['name'], p.get('model', ''), p['primary_cat_name'], p.get('sub', ''),
-                     *(s['label'] + ' ' + s['value'] for s in p['specs'])]))).lower(),
-            }
-        specs = p['specs']
+    @staticmethod
+    def key_specs(specs, n=2):
+        """The `n` most telling specs (capacity, volume, temperature...) of a Western-style spec list."""
         key = []
         for word in SPEC_PRIORITY:
             for s in specs:
                 if s['label'] and word in re.sub('<[^>]+>', '', s['label']).lower() and s not in key:
                     key.append(s)
                     break
-            if len(key) == 2:
+            if len(key) == n:
                 break
-        key = [{'label': s['label'], 'value': short(s['value'])} for s in key]
+        return key
+
+    def card(self, p):
+        if p.get('brand'):
+            return {
+                'name': p['name'], 'url': p['url'], 'href': p.get('href', p['url']), 'local': p.get('local', True), 'thumb': p['thumb'],
+                'cat': p.get('sub') or p['primary_cat_name'], 'cat_slugs': p['cat_slugs'], 'brand': p['brand'],
+                'key_specs': [{'label': s['label'], 'value': short(s['value'])} for s in p['key_specs']],
+                'search': re.sub(r'\s+', ' ', html.unescape(' '.join(
+                    [p['brand'], p['name'], p.get('model', ''), p['primary_cat_name'], p.get('sub') or '',
+                     *(re.sub('<[^>]+>', ' ', s['label'] + ' ' + s['value']) for s in p['specs'])]))).lower(),
+            }
+        specs = p['specs']
+        key = [{'label': s['label'], 'value': short(s['value'])} for s in self.key_specs(specs)]
         spec_text = ' '.join(re.sub('<[^>]+>', ' ', s['label'] + ' ' + s['value']) for s in specs)
         return {
             'name': p['name'],
@@ -347,16 +364,20 @@ class Site:
                 meta_description=f"{name} {c['name'].lower()}: {c['count']} models" + (f", including {blurb}" if blurb else '') + '.',
                 **common))
         for u, p in bproducts.items():
+            if not p.get('local', True):
+                continue
             same = [o for o, q in bproducts.items() if o != u and q['primary_cat'] == p['primary_cat']]
             rel = [o for o in same if p.get('sub') and bproducts[o].get('sub') == p['sub']]
             rel += [o for o in same if o not in rel]
-            p['highlights'] = (p['key_specs'] + [s for s in p['specs'] if s not in p['key_specs']])[:3]
+            p['highlights'] = self.highlights(p) if mod is hoshizaki else \
+                (p['key_specs'] + [s for s in p['specs'] if s not in p['key_specs']])[:3]
             self.write(u, env.get_template('product.html').render(
                 p=p, related=[cards[r] for r in rel[:4]],
                 trail=trail + [{'name': p['primary_cat_name'], 'path': p['primary_cat']}, {'name': p['name']}],
                 section='products', meta_title=f"{name} {p['name']} – {p.get('sub') or p['primary_cat_name']} | {self.config['name']}",
                 meta_description=f"{name} {p['name']} {(p.get('sub') or p['primary_cat_name']).lower()}. " +
-                                 ', '.join(f"{html.unescape(s['label'])} {html.unescape(s['value'])}" for s in p['specs'][:3]) + '.'))
+                                 ', '.join(html.unescape(re.sub('<[^>]+>', ' ', f"{s['label']} {s['value']}")).strip()
+                                           for s in p['specs'][:3] if s['label']) + '.'))
 
     def build(self):
         t0 = time.time()
@@ -382,7 +403,12 @@ class Site:
 
         range_cards = []
         menu_lookup = {m['path']: m for col in self.menu for m in col}
+        brand_cats = {path: c for b in self.brands for path, c in b['categories'].items()}
         for rc in self.home['range_cards']:
+            if self.link(rc['path']) in brand_cats:
+                c = brand_cats[self.link(rc['path'])]
+                range_cards.append({'path': c['path'], 'img': rc['img'], 'name': f"Hoshizaki {c['name'].lower()}", 'range': models(c['count'])})
+                continue
             target = self.aliases.get(rc['path'], rc['path'])
             m = menu_lookup.get(rc['path']) or menu_lookup.get(target)
             n = cats.get(target)
@@ -527,7 +553,7 @@ class Site:
         for b in self.brands:
             for u, p in b['products'].items():
                 th = self.img(p['thumb'], [160])
-                index.append({'t': f"{p['brand']} {p['name']}", 'u': u, 'k': 'Product', 'c': p.get('sub') or p['primary_cat_name'],
+                index.append({'t': f"{p['brand']} {p['name']}", 'u': p.get('href', u), 'k': 'Product', 'c': p.get('sub') or p['primary_cat_name'],
                               'i': th['src'] if th else '', 's': ' '.join(html.unescape(s['value']) for s in p['specs'])})
         for n in cats.values():
             index.append({'t': n['name'], 'u': n['path'], 'k': 'Category', 'c': cats[n['parent']]['name'] if n['parent'] else ''})
@@ -551,6 +577,8 @@ class Site:
                               'specs': [[s['label'], s['value']] for s in p['specs']]}
         for b in self.brands:
             for u, p in b['products'].items():
+                if not p.get('local', True):
+                    continue
                 th = self.img(p['thumb'], [320])
                 compare[u] = {'name': f"{p['brand']} {p['name']}", 'url': u, 'cat': p.get('sub') or p['primary_cat_name'],
                               'img': th['src'] if th else '', 'specs': [[s['label'], s['value']] for s in p['specs']]}

@@ -12,7 +12,8 @@ The product catalogue covers three brands MK Engineering deals in:
 
 | Brand | Products | Source of data |
 |---|---|---|
-| Western Equipments (Western Refrigeration) | 192 (140 with detail pages) | Capture of westernequipments.com in `source/` |
+| Western Equipments (Western Refrigeration) | 107 | Capture of westernequipments.com in `source/` |
+| Hoshizaki | 85: ice machines (36) and stainless steel refrigerators (49), 62 with detail pages | Split out of the Western capture by `src/hoshizaki.py` |
 | Symphony | 16 commercial and industrial coolers (Venti-Cool, Movicool, Air Force, Bonaire) | `fetch-symphony.py` → `source/symphony/` (from symphonyventicool.com) |
 | Elanpro | 206 commercial and pharma refrigeration | `fetch-elanpro.py` → `source/elanpro/` |
 | Blue Star | 122: 57 commercial series (bluestarindia.com) plus 65 room ACs and air coolers (consumer shop) | `fetch-bluestar.py` → `source/bluestar/` |
@@ -45,7 +46,7 @@ Pushing to `main` on GitHub (`SlunkySloth/MK-engineering-Cooling`) deploys autom
 | `src/site.json` | Company name, logo, phones, emails, locations, social links, brand and client logos, menus. **Edit this to rebrand.** |
 | `src/build.py` | Build entry point (`Site` class): extraction, rendering, search index, compare data, images |
 | `src/extract.py` | Reads the Western capture in `source/` (products, categories, pages, blog) |
-| `src/symphony.py`, `src/elanpro.py`, `src/bluestar.py`, `src/carrier.py` | Turn captured brand data into products in the shared shape |
+| `src/hoshizaki.py`, `src/symphony.py`, `src/elanpro.py`, `src/bluestar.py`, `src/carrier.py` | Turn captured brand data into products in the shared shape |
 | `src/mk_content.py` | MK Engineering's own text: home hero, About and Service pages, rewording of captured Western self-descriptions |
 | `src/images.py` | Converts images to responsive WebP in `dist/img/` (cached between builds) |
 | `src/templates/` | Jinja2 templates; `base.html` has the header, mega menu, drawer, footer and dialogs |

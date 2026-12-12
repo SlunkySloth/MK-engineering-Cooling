@@ -13,6 +13,13 @@
   - The Company, Service and Blog nav links are hidden in `base.html`, but the pages are still generated and linked from elsewhere.
 - **FAQs:** category FAQs were removed on request. The data still exists in the capture, but the template no longer renders it.
 
+## Hoshizaki
+
+- **Source:** no fetch of its own. Western sells Hoshizaki's ice machines and stainless steel kitchen refrigeration, so they are in the Western capture. `hoshizaki.split()` (called first in `Site.load()`) takes every product under `/products/stainless-steel/` and `/products/ice-machine/hoshizaki-ice-machine/` out of the Western catalogue (products, categories, tree, aliases) and returns them as a brand under `/hoshizaki/` with four ranges: Ice Machines, Under Counter Refrigerators, Upright Refrigerators, Preparation Tables. Western keeps its own 4 ice machines.
+- **Shape:** products keep Western's specs, images and brochure; listing-only models (no detail page in the capture) have `local: False` and link to westernequipments.com, as they did under Western.
+- **Old URLs:** `Site.moved` maps the old Western paths to the new ones; `link()` applies it to captured content, and `vercel.json` has a permanent redirect for each (generated from `Site.moved`; regenerate if the capture changes).
+- **Logo:** the penguin badge from Hoshizaki Europe's logo, in `source/wp-content/uploads/mk/brands/hoshizaki.png`.
+
 ## Symphony
 
 The Symphony section shows Symphony's commercial and industrial range from **symphonyventicool.com**. It replaced the earlier capture of home air coolers and tower fans from `shop.symphonylimited.com` (December 2026, at the owner's request).
