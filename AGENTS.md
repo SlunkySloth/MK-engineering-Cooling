@@ -29,6 +29,7 @@ python fetch-symphony.py                         # refresh Symphony data and pho
 python fetch-elanpro.py                          # refresh Elanpro data and photos (network)
 python fetch-bluestar.py                         # refresh Blue Star data and photos (network)
 python fetch-carrier.py                          # refresh Carrier data and photos (network; --fresh refetches all)
+python fetch-brochures.py                        # download Western/Hoshizaki brochure PDFs (network; resumes, stops if refused)
 ```
 
 Python 3 with `beautifulsoup4`, `lxml`, `jinja2`, `markupsafe` and `Pillow`. There is no requirements file and no test suite: `validate.py` plus a visual check in a browser is the test.

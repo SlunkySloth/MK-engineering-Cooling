@@ -79,6 +79,7 @@ class Site:
         self._img_cache = {}
         self.pages = {}  # output path -> html
         self.generated = set()
+        self.files = set()  # captured files (brochure PDFs) linked from pages, copied into dist/
 
     # ---------------------------------------------------------------- links
     def link(self, href):
@@ -93,6 +94,9 @@ class Site:
         path = self.moved.get(path, path)
         if path.startswith(REMOVED_PATHS):
             return '/about-us/'
+        if path.lower().endswith('.pdf') and (X.SOURCE / path.lstrip('/')).is_file():  # downloaded by fetch-brochures.py
+            self.files.add(path)
+            return path
         if path in self.generated:
             return path + (f'?{query}' if query else '') + (f'#{frag}' if frag else '')
         return ORIGIN + href
@@ -600,6 +604,10 @@ class Site:
 
         # Static assets
         shutil.copytree(SRC / 'assets', DIST / 'assets')
+        for path in sorted(self.files):
+            dst = DIST / path.lstrip('/')
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(X.SOURCE / path.lstrip('/'), dst)
         # Icons and the link-preview image are served as files, not as converted WebP
         for key in ('favicon', 'touch_icon', 'share_image', 'logo'):
             f = X.SOURCE / self.config[key].lstrip('/')
