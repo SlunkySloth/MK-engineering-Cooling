@@ -210,6 +210,8 @@ p { margin: 0 0 1em; }
 .hero .lead { max-width: 560px; }
 .hero__media { position: relative; }
 .hero__media img { width: 100%; border-radius: 28px; box-shadow: var(--shadow-lg); }
+.hero__media--video { display: flex; justify-content: center; }
+.hero__media video { display: block; width: auto; height: auto; max-width: 100%; max-height: min(78vh, 640px); aspect-ratio: 478 / 850; border-radius: 28px; box-shadow: var(--shadow-lg); background: var(--ink); }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
 .stat strong { display: block; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .stat span { font-size: .82rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
@@ -524,6 +526,7 @@ dialog[open] { animation: pop .2s ease-out; }
   .hero .wrap, .split, .global, .contact-grid, .pdp, .hotspots, .cta { grid-template-columns: 1fr; }
   .split--flip > :first-child { order: 0; }
   .hero__media { order: -1; }
+  .hero__media--video { order: 0; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .duo, .post-grid, .card-grid--3 { grid-template-columns: 1fr 1fr; }
   .tiles, .industry-grid { grid-template-columns: repeat(2, 1fr); }

@@ -609,7 +609,9 @@ class Site:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(X.SOURCE / path.lstrip('/'), dst)
         # Icons and the link-preview image are served as files, not as converted WebP
-        for key in ('favicon', 'touch_icon', 'share_image', 'logo'):
+        for key in ('favicon', 'touch_icon', 'share_image', 'logo', 'hero_video'):
+            if not self.config.get(key):
+                continue
             f = X.SOURCE / self.config[key].lstrip('/')
             dst = DIST / self.config[key].lstrip('/')
             dst.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% from 'macros.html' import icon, img, cta with context %}
-{% block head %}{% set hero = images(home.intro.img, [640, 1080]) %}{% if hero %}<link rel="preload" as="image" href="{{ hero.src }}" imagesrcset="{{ hero.srcset }}" imagesizes="(max-width: 900px) 100vw, 45vw">{% endif %}{% endblock %}
+{% block head %}{% if not site.hero_video %}{% set hero = images(home.intro.img, [640, 1080]) %}{% if hero %}<link rel="preload" as="image" href="{{ hero.src }}" imagesrcset="{{ hero.srcset }}" imagesizes="(max-width: 900px) 100vw, 45vw">{% endif %}{% endif %}{% endblock %}
 {% block main %}
 <section class="hero">
   <div class="wrap">
@@ -13,7 +13,11 @@
         <button class="btn btn--ghost" type="button" data-enquire="">Talk to us</button>
       </div>
     </div>
+    {% if site.hero_video %}
+    <div class="hero__media hero__media--video"><video src="{{ site.hero_video }}" width="478" height="850" autoplay muted loop playsinline controls preload="metadata" aria-label="MK Engineering advertisement video"></video></div>
+    {% else %}
     <div class="hero__media">{{ img(home.intro.img, [640, 1080], alt='Visi cooler, pastry cabinet, deep freezer and ice machine', eager=True, sizes='(max-width: 900px) 100vw, 45vw') }}</div>
+    {% endif %}
   </div>
 </section>
 
